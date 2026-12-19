@@ -15,6 +15,17 @@ def emotion_detector(text_to_analyse):  # Define a function named emotion_detect
     # Send a POST request to the API with the text and headers
     response = requests.post(url, json=myobj, headers=headers)
 
+    # Blank or invalid input: Watson returns status code 400, so return None for every key
+    if response.status_code == 400:
+        return {
+            'anger': None,
+            'disgust': None,
+            'fear': None,
+            'joy': None,
+            'sadness': None,
+            'dominant_emotion': None
+        }
+
     # Convert the response text into a dictionary
     formatted_response = json.loads(response.text)
 
